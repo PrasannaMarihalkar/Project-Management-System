@@ -50,8 +50,12 @@ class AuthAndSecurityTests(TestCase):
         self.assertEqual(resp.status_code, 302)
         self.assertIn('_auth_user_id', self.client.session)
 
-        # Logout
-        resp_logout = self.client.get(self.logout_url)
+        # Logout (GET must be rejected to prevent CSRF logout; POST logs out)
+        resp_get_logout = self.client.get(self.logout_url)
+        self.assertEqual(resp_get_logout.status_code, 405)
+        self.assertIn('_auth_user_id', self.client.session)
+
+        resp_logout = self.client.post(self.logout_url)
         self.assertEqual(resp_logout.status_code, 302)
         self.assertNotIn('_auth_user_id', self.client.session)
 

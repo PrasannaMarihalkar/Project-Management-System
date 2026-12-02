@@ -42,7 +42,10 @@
         <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
           {{ user.full_name|default:user.email }}
         </span>
-        <a href="{% url 'accounts:logout' %}" class="btn btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="nav-logout-btn">Sign Out</a>
+        <form method="post" action="{% url 'accounts:logout' %}" style="display: inline; margin: 0;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="nav-logout-btn">Sign Out</button>
+        </form>
       {% else %}
         <a href="{% url 'accounts:login' %}" class="nav-link" id="nav-login-link">Sign In</a>
         <a href="{% url 'accounts:register' %}" class="btn btn-primary" style="padding: 0.4rem 0.85rem;" id="nav-register-link">Register</a>
