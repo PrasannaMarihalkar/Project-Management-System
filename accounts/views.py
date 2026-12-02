@@ -178,7 +178,10 @@ def login_view(request):
         }, status=401)
 
 
-@require_http_methods(['GET', 'POST'])
+from django.views.decorators.http import require_POST
+
+
+@require_POST
 def logout_view(request):
     """SRS FR-02: User logout."""
     logout(request)

@@ -163,8 +163,8 @@ class KanbanBoard {
         </div>
         <div class="task-title">${this.escapeHtml(task.title)}</div>
         <div class="task-meta">
-          <span>${task.assignee_email ? task.assignee_email.split('@')[0] : 'Unassigned'}</span>
-          <span class="${overdueClass}">${task.due_date ? task.due_date : 'No Due Date'}</span>
+          <span>${task.assignee_email ? this.escapeHtml(task.assignee_email.split('@')[0]) : 'Unassigned'}</span>
+          <span class="${overdueClass}">${task.due_date ? this.escapeHtml(task.due_date) : 'No Due Date'}</span>
         </div>
       `;
 
@@ -251,7 +251,7 @@ class KanbanBoard {
         commentsList.innerHTML = task.comments.map(c => `
           <div style="background: rgba(15,23,42,0.4); padding: 0.6rem; border-radius: 6px; margin-bottom: 0.5rem;">
             <div style="font-size: 0.75rem; color: #94a3b8; display: flex; justify-content: space-between;">
-              <span>${c.author}</span>
+              <span>${this.escapeHtml(c.author)}</span>
               <span>${new Date(c.created_at).toLocaleString()}</span>
             </div>
             <div style="margin-top: 0.3rem; font-size: 0.85rem;">${this.escapeHtml(c.text)}</div>
@@ -264,7 +264,7 @@ class KanbanBoard {
       if (timeLogsList) {
         timeLogsList.innerHTML = task.time_entries.map(te => `
           <div style="display: flex; justify-content: space-between; font-size: 0.8rem; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-            <span>${te.user} (${te.date}): <strong>${te.hours}h</strong> - ${this.escapeHtml(te.note || 'No note')}</span>
+            <span>${this.escapeHtml(te.user)} (${this.escapeHtml(te.date)}): <strong>${te.hours}h</strong> - ${this.escapeHtml(te.note || 'No note')}</span>
             ${te.is_owner ? `<button onclick="window.kanban.deleteTimeEntry(${task.id}, ${te.id})" class="btn btn-outline" style="padding: 2px 6px; font-size: 0.7rem;">Delete</button>` : ''}
           </div>
         `).join('') || '<p style="font-size: 0.8rem; color: #94a3b8;">No logged time yet.</p>';

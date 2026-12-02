@@ -626,12 +626,18 @@ def project_tasks_csv_view(request, project_id):
     writer = csv.writer(response)
     writer.writerow(['ID', 'Title', 'Status', 'Assignee', 'Estimate (Hours)', 'Actual Hours', 'Due Date'])
 
+    def _safe_csv_cell(val):
+        text = str(val)
+        if text and text[0] in ('=', '+', '-', '@', '\t', '\r'):
+            return "'" + text
+        return text
+
     for t in tasks:
         writer.writerow([
             t.id,
-            t.title,
+            _safe_csv_cell(t.title),
             t.status,
-            t.assignee.email if t.assignee else 'Unassigned',
+            _safe_csv_cell(t.assignee.email if t.assignee else 'Unassigned'),
             t.estimate_hours,
             t.actual_hours,
             t.due_date.isoformat() if t.due_date else 'None'

@@ -10,15 +10,24 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
 
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-project-mgmt-sys-dev-key-change-in-prod-2026')
-
-DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
-
-
 def env_bool(name, default=False):
     return os.getenv(name, str(default)).strip().lower() in {'1', 'true', 'yes', 'on'}
 
-ALLOWED_HOSTS = ['*']
+
+DEBUG = env_bool('DJANGO_DEBUG', False)
+
+_env_secret = os.getenv('DJANGO_SECRET_KEY', '').strip()
+if not _env_secret:
+    if DEBUG:
+        _env_secret = 'django-insecure-dev-only-key'
+    else:
+        from django.core.exceptions import ImproperlyConfigured
+        raise ImproperlyConfigured('DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is False')
+SECRET_KEY = _env_secret
+
+ALLOWED_HOSTS = [
+    h.strip() for h in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if h.strip()
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
