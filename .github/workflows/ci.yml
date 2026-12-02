@@ -10,6 +10,9 @@ jobs:
   test:
     name: Run Test Suite & Linting
     runs-on: ubuntu-latest
+    env:
+      DJANGO_SECRET_KEY: ci-test-secret-key-not-for-production
+      DJANGO_DEBUG: "False"
 
     steps:
       - name: Check out repository
